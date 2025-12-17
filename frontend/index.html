@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Cost Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 AWS Cost Optimization Dashboard</h1>
+            <p>Real-time monitoring of your AWS spending</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Last 30 Days</h3>
+                <p class="stat-value" id="total-cost">$0.00</p>
+                <span class="stat-label">Total Spending</span>
+            </div>
+            <div class="stat-card">
+                <h3>Daily Average</h3>
+                <p class="stat-value" id="daily-avg">$0.00</p>
+                <span class="stat-label">Per Day</span>
+            </div>
+            <div class="stat-card">
+                <h3>Top Service</h3>
+                <p class="stat-value" id="top-service">-</p>
+                <span class="stat-label">Most Expensive</span>
+            </div>
+            <div class="stat-card">
+                <h3>Last Updated</h3>
+                <p class="stat-value" id="last-update">-</p>
+                <span class="stat-label">Refresh Time</span>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <h2>Daily Cost Trend</h2>
+            <canvas id="costChart"></canvas>
+        </div>
+
+        <div class="services-section">
+            <h2>Top 5 Services by Cost</h2>
+            <div id="services-list"></div>
+        </div>
+
+        <button onclick="refreshData()" class="refresh-btn">🔄 Refresh Data</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
